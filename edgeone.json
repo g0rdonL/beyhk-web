@@ -46,11 +46,6 @@
       "statusCode": 301
     },
     {
-      "source": "/beta",
-      "destination": "/beta/",
-      "statusCode": 301
-    },
-    {
       "source": "/llm-info",
       "destination": "/llm-info/",
       "statusCode": 301
@@ -108,11 +103,6 @@
     {
       "source": "/en/join",
       "destination": "/en/join/",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/beta",
-      "destination": "/en/beta/",
       "statusCode": 301
     },
     {
