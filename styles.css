@@ -205,6 +205,10 @@ strong {
   justify-content: space-between;
   gap: 16px;
 }
+.brand,
+.bar-actions {
+  flex: none;
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -307,6 +311,310 @@ strong {
     var(--text-1) calc(100% - 48px),
     transparent
   );
+}
+
+/* The main site's nav (layout.ts siteHeader). On a wide screen it sits in the bar between the
+   mark and the buttons, with Play and Explore opening a menu. Narrower, a Menu button opens it
+   as a list under the bar, every menu laid open. The header script adds `js`; without it the
+   menus open on hover and focus, and the list under the bar is simply shown. */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nav-group {
+  position: relative;
+}
+.nav-link,
+.nav-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: 500 16px/1 var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nav-link:hover,
+.nav-trigger:hover {
+  color: var(--text-1);
+}
+.nav-link[aria-current='page'],
+.nav-group.is-current > .nav-trigger {
+  color: var(--sky);
+  font-weight: 700;
+}
+/* The current page's underline sits on the header's bottom rule. */
+.nav-link[aria-current='page']::after,
+.nav-group.is-current > .nav-trigger::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -11px;
+  height: 2px;
+  background: var(--sky);
+}
+.nav-trigger[aria-expanded='true'] {
+  color: var(--sky);
+  background: var(--sky-12);
+}
+.nav-trigger .caret {
+  transition: transform 160ms ease;
+}
+.nav-trigger[aria-expanded='true'] .caret {
+  transform: rotate(180deg);
+}
+.nav-trigger:focus-visible,
+.nav-link:focus-visible,
+.nav-menu a:focus-visible,
+.menu-toggle:focus-visible,
+.download-link:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+.nav-menu {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 12px);
+  left: -12px;
+  min-width: 300px;
+  padding: 20px 12px 12px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(10, 18, 24, 0.22);
+}
+/* Keeps the pointer inside the menu across the gap above it, and draws the notch. */
+.nav-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 13px;
+}
+.nav-menu::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 44px;
+  width: 10px;
+  height: 10px;
+  background: var(--elevated);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+.nav-trigger[aria-expanded='true'] + .nav-menu,
+.site-header:not(.js) .nav-group:hover > .nav-menu,
+.site-header:not(.js) .nav-group:focus-within > .nav-menu {
+  display: block;
+}
+.nav-kicker {
+  margin: 0 0 6px;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.nav-menu a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+.nav-menu a:hover {
+  background: var(--sky-7);
+}
+.item-name {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-1);
+}
+.item-blurb {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.nav-menu a[aria-current='page'] .item-name {
+  color: var(--sky);
+}
+/* Download is the bar's one solid button. Ink, not lime: the page below keeps its own lime
+   moment (the store buttons), and lime is one per screen. */
+.download-link {
+  --c: var(--chamfer-1);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--text-1);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c))
+  );
+}
+.download-link:hover {
+  background: var(--sky);
+  color: var(--on-sky);
+}
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-1);
+  cursor: pointer;
+}
+.menu-toggle:hover {
+  border-color: var(--border-strong);
+}
+.menu-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Three bars that cross into an X while the menu is open. */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+.menu-icon {
+  position: relative;
+}
+.menu-icon::before,
+.menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.menu-icon::before {
+  top: -6px;
+}
+.menu-icon::after {
+  top: 6px;
+}
+.menu-toggle[aria-expanded='true'] .menu-icon {
+  background-color: transparent;
+}
+.menu-toggle[aria-expanded='true'] .menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle[aria-expanded='true'] .menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-trigger .caret,
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    transition: none;
+  }
+}
+@media (max-width: 1079px) {
+  .site-header .bar {
+    flex-wrap: wrap;
+  }
+  .site-header.js .menu-toggle {
+    display: inline-grid;
+  }
+  .main-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--border);
+  }
+  .site-header.js:not(.menu-open) .main-nav {
+    display: none;
+  }
+  .nav-trigger {
+    display: none;
+  }
+  .nav-menu,
+  .site-header:not(.js) .nav-group:hover > .nav-menu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 12px 0 4px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav-menu::before,
+  .nav-menu::after {
+    display: none;
+  }
+  .nav-link {
+    min-height: 48px;
+    font-size: 17px;
+  }
+  .nav-link[aria-current='page']::after {
+    left: 0;
+    right: auto;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    height: auto;
+  }
+}
+@media (max-width: 559px) {
+  .site-header .bar {
+    gap: 8px 12px;
+  }
+  .bar-actions {
+    gap: 6px;
+  }
+  .download-link {
+    display: none;
+  }
+}
+/* Download moves into the list once the bar has no room for it. */
+.nav-download {
+  display: none;
+}
+@media (max-width: 559px) {
+  .nav-download {
+    display: inline-flex;
+  }
 }
 
 /* Layout */

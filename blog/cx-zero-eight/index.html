@@ -52,6 +52,70 @@
             ><img src="/img/beyhk-mark.svg" alt="BeyHK" width="36" height="36" /></span
           ><span class="wordmark">BeyHK</span></a
         >
+        <nav class="main-nav" id="site-nav" aria-label="網站導覽">
+          <a class="nav-link" href="/">主頁</a>
+          <div class="nav-group">
+            <button
+              type="button"
+              class="nav-trigger"
+              aria-expanded="false"
+              aria-controls="menu-play">
+              對戰<svg class="caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M2.5 4.5 6 8l3.5-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav-menu" id="menu-play">
+              <p class="nav-kicker">排名對戰</p>
+              <a href="/ranking/"
+                ><span class="item-name">排名</span
+                ><span class="item-blurb">香港即時排行榜</span></a
+              ><a href="/how-it-works/"
+                ><span class="item-name">點樣玩</span
+                ><span class="item-blurb">由組合到對手確認勝利</span></a
+              >
+            </div>
+          </div>
+          <div class="nav-group is-current">
+            <button
+              type="button"
+              class="nav-trigger"
+              aria-expanded="false"
+              aria-controls="menu-explore">
+              探索<svg class="caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M2.5 4.5 6 8l3.5-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav-menu" id="menu-explore">
+              <p class="nav-kicker">最新動態</p>
+              <a href="/news/"
+                ><span class="item-name">新聞</span
+                ><span class="item-blurb">官方新品同店舖消息</span></a
+              ><a href="/blog/" aria-current="page"
+                ><span class="item-name">網誌</span
+                ><span class="item-blurb">攻略同零件拆解</span></a
+              ><a href="/community/"
+                ><span class="item-name">社群</span
+                ><span class="item-blurb">房間、挑戰同朋友</span></a
+              >
+            </div>
+          </div>
+          <a class="nav-link" href="/events/">賽事</a
+          ><a class="nav-link" href="/parents/">家長同安全</a
+          ><a class="nav-link" href="/about/">關於</a
+          ><a class="nav-link nav-download" href="/join/">下載</a>
+        </nav>
         <div class="bar-actions">
           <a class="help-link" href="https://help.beyhk.sh/">支援中心</a>
           <a
@@ -62,34 +126,57 @@
             title="English"
             >EN</a
           >
+          <a class="download-link" href="/join/">下載</a>
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+            <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">選單</span>
+          </button>
         </div>
       </div>
-      <nav class="site-nav" aria-label="網站導覽">
-        <a href="/">主頁</a><a href="/ranking/">排名</a><a href="/how-it-works/">點樣玩</a
-        ><a href="/events/">賽事</a><a href="/community/">社群</a><a href="/news/">新聞</a
-        ><a href="/blog/" aria-current="page">網誌</a><a href="/parents/">家長同安全</a
-        ><a href="/about/">關於</a><a href="/join/">下載</a>
-      </nav>
       <script>
-        (function (nav) {
-          var here = nav.querySelector('[aria-current]');
-          if (here) {
-            var n = nav.getBoundingClientRect();
-            var h = here.getBoundingClientRect();
-            if (h.right > n.right || h.left < n.left) {
-              nav.scrollLeft += h.left - n.left - (n.width - h.width) / 2;
+        (function (header) {
+          var nav = header.querySelector('.main-nav');
+          var toggle = header.querySelector('.menu-toggle');
+          var triggers = nav.querySelectorAll('.nav-trigger');
+          header.className += ' js';
+          function setOpen(button, open) {
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          function closeMenus(except) {
+            for (var i = 0; i < triggers.length; i++) {
+              if (triggers[i] !== except) setOpen(triggers[i], false);
             }
           }
-          function edges() {
-            var max = nav.scrollWidth - nav.clientWidth;
-            nav.classList.toggle('more-start', nav.scrollLeft > 1);
-            nav.classList.toggle('more-end', nav.scrollLeft < max - 1);
+          for (var i = 0; i < triggers.length; i++) {
+            triggers[i].addEventListener('click', function () {
+              var open = this.getAttribute('aria-expanded') !== 'true';
+              closeMenus(this);
+              setOpen(this, open);
+            });
           }
-          edges();
-          nav.addEventListener('scroll', edges, { passive: true });
-          addEventListener('resize', edges);
-          addEventListener('load', edges);
-        })(document.currentScript.previousElementSibling);
+          toggle.addEventListener('click', function () {
+            var open = toggle.getAttribute('aria-expanded') !== 'true';
+            setOpen(toggle, open);
+            header.classList.toggle('menu-open', open);
+          });
+          document.addEventListener('click', function (e) {
+            if (!nav.contains(e.target)) closeMenus(null);
+          });
+          nav.addEventListener('focusout', function (e) {
+            if (!e.relatedTarget || !nav.contains(e.relatedTarget)) closeMenus(null);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var open = nav.querySelector('.nav-trigger[aria-expanded="true"]');
+            if (open) {
+              closeMenus(null);
+              open.focus();
+            } else if (toggle.getAttribute('aria-expanded') === 'true') {
+              setOpen(toggle, false);
+              header.classList.remove('menu-open');
+              toggle.focus();
+            }
+          });
+        })(document.currentScript.parentNode);
       </script>
     </header>
     <main id="content" class="site-main">
