@@ -4,8 +4,24 @@
   <id>https://beyhk.sh/blog/</id>
   <link rel="alternate" href="https://beyhk.sh/blog/" />
   <link rel="self" href="https://beyhk.sh/blog/feed.xml" type="application/atom+xml" />
-  <updated>2026-12-09T04:00:45.000Z</updated>
+  <updated>2026-12-10T02:00:51.000Z</updated>
   <author><name>BeyHK</name></author>
+  <entry>
+    <id>https://beyhk.sh/blog/cx-thirteen/</id>
+    <title>CX-13 一覽：規格、部件同重點</title>
+    <link rel="alternate" href="https://beyhk.sh/blog/cx-thirteen/" />
+    <published>2026-12-10T10:00:25.000+08:00</published>
+    <updated>2026-12-10T10:00:25.000+08:00</updated>
+    <summary>CX-13 龍王閃擊 BK1-50I 全套零件規格、1-50 核輪同 Ignition 軸心實測，同香港買入價格一覽。</summary>
+  </entry>
+  <entry>
+    <id>https://beyhk.sh/blog/cx-nineteen/</id>
+    <title>CX-19 一覽：規格、部件同實測重點</title>
+    <link rel="alternate" href="https://beyhk.sh/blog/cx-nineteen/" />
+    <published>2026-12-10T09:59:05.000+08:00</published>
+    <updated>2026-12-10T09:59:05.000+08:00</updated>
+    <summary>CX-19 隨機補充包三款都係同一隻 CrocoTread TQ 5-50GN，成套防禦 Blade 連全場最矮嘅 5-50 固鎖，呢篇拆規格、數值同實測表現。</summary>
+  </entry>
   <entry>
     <id>https://beyhk.sh/blog/cx-fifteen/</id>
     <title>CX-15 一覽：邪神狂暴規格、部件同改造重點</title>
